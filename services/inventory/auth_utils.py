@@ -20,5 +20,5 @@ def legacy_connect():
 
 
 def find_user(cur, name):
-    cur.execute("SELECT * FROM users WHERE name = '" + name + "'")
+    cur.execute("SELECT * FROM users WHERE name = %s", (name,))
     return cur.fetchall()
